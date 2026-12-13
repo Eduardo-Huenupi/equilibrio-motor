@@ -4,6 +4,23 @@ Motor de IA reutilizable para responder preguntas sobre documentos **con la cita
 
 Es la base común de tres productos: búsqueda documental para organizaciones (Knowledge AI), documentación para rehabilitación (Triada) y una capa de evaluación y cumplimiento para sistemas de IA.
 
+![CI](https://github.com/Eduardo-Huenupi/equilibrio-motor/actions/workflows/ci.yml/badge.svg)
+
+## En 30 segundos
+
+- **RAG con cita obligatoria:** búsqueda híbrida (pgvector + palabras, fusión RRF) y respuesta que siempre indica documento y página. Si no hay evidencia, no se llama al modelo.
+- **Evals en el CI:** exactitud, recuperación, cita correcta, fidelidad y rechazo correcto. El pipeline falla si una métrica baja del umbral (fidelidad y rechazo exigen 100%).
+- **Governance desde el diseño:** permisos por rol, aislamiento por organización con pruebas, auditoría encadenada por hash, detección de prompt injection y enmascarado de datos personales.
+- **Intercambiable:** almacén, embeddings y modelo detrás de interfaces. Corre sin claves para pruebas y con Supabase + Claude en producción.
+- **Decisiones documentadas** con sus alternativas y costos en [`docs/decisiones.md`](docs/decisiones.md).
+
+## Otros sistemas que opero en producción
+
+No están en este repositorio porque corren como flujos en n8n autoalojado (VPS propio), conectados a Claude, Supabase/PostgreSQL y la API oficial de WhatsApp:
+
+- **Agente de ventas por WhatsApp:** guarda cada mensaje con su ID para no procesar dos veces un reenvío de Meta, espera unos segundos para juntar mensajes fragmentados antes de responder, consulta un catálogo con precios en la base en vez de dejarlos al modelo, alerta a una persona por Telegram y registra cada error corregido como "lección" que vuelve al prompt.
+- **Investigador de prospectos:** usa búsqueda web como herramienta del servidor (con tope de consultas para controlar costo) y entrega el análisis llamando a una herramienta propia con esquema estricto, no como JSON en texto. Una regla del flujo impide enviar cualquier mensaje comercial sin análisis guardado.
+
 ## Qué hace
 
 | Pieza | Qué resuelve | Dónde está |
